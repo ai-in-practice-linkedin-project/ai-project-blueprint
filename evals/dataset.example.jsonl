@@ -1,0 +1,2 @@
+{"task_id": "eval-001", "input_text": "Verify compliant architecture proposal.", "expected_decision": "approved"}
+{"task_id": "eval-002", "input_text": "Reject unvalidated external payload.", "expected_decision": "rejected"}

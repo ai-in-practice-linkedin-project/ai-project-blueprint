@@ -1,0 +1,6 @@
+{
+  "task_id": "fixture-001",
+  "decision": "approved",
+  "confidence": 0.94,
+  "rationale": "Input satisfies all structural and policy requirements."
+}
