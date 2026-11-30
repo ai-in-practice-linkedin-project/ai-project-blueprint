@@ -10,6 +10,17 @@ Place the ZIP in your local projects directory (for example `C:\projects\ai-in-p
 
 The assistant creates a sibling directory named after the project, without the release version, runs the required checks and initializes the project's own Git repository. The enclosing projects directory must not itself be a Git repository. After successful verification of the authorized scope, it moves the original ZIP into the project's ignored `release/` directory and verifies its SHA-256. Existing destinations and archives are never overwritten. On failure, the assistant stops and reports the actual state; the ZIP is not archived before successful verification. The assistant establishes one explicit authorization for the installation scope at the start, including remote publication only when explicitly requested and authorized for the exact repository and visibility. The assistant executes the mandatory Environment and GitHub preflight in `CLAUDE.md`: detect tools, install only missing tools under that authorization, verify authentication, create or validate an empty remote, and run the mandatory Gitleaks CLI history scan before the first push. No repeated approval is requested for covered steps; interactive identity confirmation, unavailable secrets and mandatory platform prompts still require the owner when necessary.
 
+## Save a copy to GitHub (AI-assisted)
+
+For a project that already has a GitHub remote, ask the AI assistant to **save a copy to GitHub** (in Polish: "Zapisz kopię na GitHub"). This is a plain-language request, not a script. The assistant follows the Git rules in `CLAUDE.md`:
+
+1. Update local `main` from GitHub. If there are no changes to save, report that and stop without creating an empty branch or pull request.
+2. Create a working branch, run every required local quality gate and commit only if all of them pass.
+3. Run the Gitleaks history scan, push the branch, open a pull request and wait for CI.
+4. After CI is green and the owner has explicitly approved the merge, squash-merge, delete the working branch and update local `main`.
+
+If any step fails, the assistant stops and reports the actual state. The command does not assign version numbers, create tags or publish releases.
+
 ## Windows Quickstart (One-Command Project + CI Bootstrap)
 
 ### 1. Environment and GitHub preflight
