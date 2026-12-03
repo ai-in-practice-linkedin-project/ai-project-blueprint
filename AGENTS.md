@@ -3,6 +3,8 @@
 These rules apply to every AI assistant, whatever its model or vendor. An assistant that does not load this
 file automatically must read it before doing any work here.
 
+`CLAUDE.md` and `.gemini/settings.json` only point those tools to this file. Keep all rules here, never in them.
+
 ## Install a delivered project from a ZIP (AI-assisted)
 
 When the owner asks to install a project from a ZIP, perform the following steps on the machine that holds the archive. Read this section directly from the ZIP before extracting it. Do not run the project generator to install an already delivered project.

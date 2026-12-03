@@ -43,7 +43,9 @@ ai-project-blueprint/
 ├── .python-version                                 # Python version for local gates and CI (3.11)
 ├── ARCHITECTURE.md
 ├── bootstrap.ps1                                   # Windows PowerShell entrypoint for bootstrap_project.py
-├── AGENTS.md
+├── AGENTS.md                                       # Working rules for AI assistants
+├── CLAUDE.md                                       # Imports AGENTS.md for Claude Code
+├── .gemini/settings.json                           # Points Gemini CLI to AGENTS.md
 ├── LICENSE
 ├── pyproject.toml
 ├── README.md
