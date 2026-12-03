@@ -278,7 +278,7 @@ class ZipInstallationTests(unittest.TestCase):
                 self.assertFalse((target / "release").exists())
                 self.assertFalse((target / "scripts/test_bootstrap_ci.py").exists())
                 self.assertIn("/release/", (target / ".gitignore").read_text())
-                instructions = (target / "CLAUDE.md").read_text(encoding="utf-8")
+                instructions = (target / "AGENTS.md").read_text(encoding="utf-8")
                 self.assertIn("Install a delivered project from a ZIP", instructions)
                 self.assertIn("SHA-256", instructions)
                 self.assertIn("direct sibling of the ZIP", instructions)

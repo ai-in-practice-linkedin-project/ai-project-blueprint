@@ -29,10 +29,10 @@ README_STUB = """# @SLUG@
 ## Install a delivered ZIP
 
 Ask an AI assistant with local filesystem and terminal access to follow the ZIP installation
-section of `CLAUDE.md` directly from the archive, before extraction. The project is installed
+section of `AGENTS.md` directly from the archive, before extraction. The project is installed
 beside the ZIP; after successful verification the original ZIP is moved to the local `release/`
 directory. Each project has its own Git repository. The mandatory Environment and GitHub
-preflight in `CLAUDE.md` covers missing tools, authentication and the mandatory
+preflight in `AGENTS.md` covers missing tools, authentication and the mandatory
 Gitleaks CLI history scan before any push. The scanner requires no license key.
 
 ## Development
@@ -46,20 +46,20 @@ uv run pytest
 uv run python scripts/run_mock_demo.py
 ```
 
-See `CLAUDE.md` for the rules AI assistants follow in this repository.
+See `AGENTS.md` for the rules AI assistants follow in this repository.
 """
 
 # Top-level entries of the template. A template without .git (an unpacked zip) copies only these,
 # so stray files in its folder (a log, Thumbs.db, notes) never reach a generated project.
 TEMPLATE_ENTRIES = {
-    ".env.example", ".gitignore", ".github", ".python-version", "ARCHITECTURE.md", "CLAUDE.md",
+    ".env.example", ".gitignore", ".github", ".python-version", "ARCHITECTURE.md", "AGENTS.md",
     "LICENSE", "README.md", "bootstrap.ps1", "docs", "evals", "pyproject.toml", "scripts", "src",
     "tests", "uv.lock",
 }  # fmt: skip
 
 # Files a usable template must contain; a template missing one of them is refused up front.
 REQUIRED_TEMPLATE_FILES = (
-    ".gitignore", ".python-version", "CLAUDE.md", "pyproject.toml", "uv.lock",
+    ".gitignore", ".python-version", "AGENTS.md", "pyproject.toml", "uv.lock",
     ".github/workflows/ci.yml", "tests/test_client.py",
 )  # fmt: skip
 
@@ -331,7 +331,7 @@ def copy_blueprint(
             text = text.replace(" / `ARCHITECTURE.md`", "")
             if rel.as_posix() == "README.md":
                 text = README_STUB.replace("@SLUG@", project_slug).replace("@DESC@", description)
-            elif rel.as_posix() == "CLAUDE.md":
+            elif rel.as_posix() == "AGENTS.md":
                 text = "".join(
                     line for line in text.splitlines(keepends=True) if "bootstrap.ps1" not in line
                 )
@@ -589,7 +589,7 @@ def init_git_and_push(
     if not push:
         print(
             "[OK] Local Git repository initialized. To publish it later, follow the "
-            "Environment and GitHub preflight in CLAUDE.md (do not re-run the generator)."
+            "Environment and GitHub preflight in AGENTS.md (do not re-run the generator)."
         )
         return None
 
@@ -734,7 +734,7 @@ def main() -> int:
         if problem:
             return fail(problem)
         if shutil.which("uv") is None:
-            return fail("uv is missing; follow the Environment and GitHub preflight in CLAUDE.md.")
+            return fail("uv is missing; follow the Environment and GitHub preflight in AGENTS.md.")
         if args.push:
             if os.environ.get("GH_HOST", "github.com").lower() != "github.com":
                 return fail("GH_HOST must be github.com for initial publication.")
@@ -829,7 +829,7 @@ def main() -> int:
             else:
                 how = (
                     "Check whether the authorized remote was created and whether any refs exist. "
-                    "Follow the initial publication procedure in CLAUDE.md, including the "
+                    "Follow the initial publication procedure in AGENTS.md, including the "
                     "Gitleaks history scan, before attempting any push. Do not recreate or "
                     "overwrite an existing remote."
                 )

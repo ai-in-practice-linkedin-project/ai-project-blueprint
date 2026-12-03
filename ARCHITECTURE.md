@@ -28,7 +28,7 @@ ai-project-blueprint/
 ├── src/
 │   └── ai_project_blueprint/
 │       ├── providers/
-│       │   └── __init__.py                         # Future live API adapters (OpenAI, Anthropic)
+│       │   └── __init__.py                         # Future live API adapters (any provider)
 │       ├── __init__.py
 │       ├── schemas.py                              # Pydantic v2 runtime contracts
 │       └── client.py                               # Deterministic mock client
@@ -43,7 +43,7 @@ ai-project-blueprint/
 ├── .python-version                                 # Python version for local gates and CI (3.11)
 ├── ARCHITECTURE.md
 ├── bootstrap.ps1                                   # Windows PowerShell entrypoint for bootstrap_project.py
-├── CLAUDE.md
+├── AGENTS.md
 ├── LICENSE
 ├── pyproject.toml
 ├── README.md
@@ -69,7 +69,7 @@ ai-project-blueprint/
 
 ## 4. End-to-End Automation Flow (Windows → GitHub Actions)
 
-For installation of a delivered ZIP, follow `CLAUDE.md` (read directly from the ZIP before extraction). The assistant installs the project beside its archive, verifies the authorized scope, then moves the unchanged distribution ZIP to `release/`. This local directory is ignored by Git and is not copied into generated projects. The flow below is for generating new projects, not for installing delivered ones.
+For installation of a delivered ZIP, follow `AGENTS.md` (read directly from the ZIP before extraction). The assistant installs the project beside its archive, verifies the authorized scope, then moves the unchanged distribution ZIP to `release/`. This local directory is ignored by Git and is not copied into generated projects. The flow below is for generating new projects, not for installing delivered ones.
 
 1. **Environment preflight:** The assistant establishes one explicit authorization for the installation scope, checks tools and versions, installs missing tools under that authorization, and verifies Git identity. Publication requires explicit inclusion in that scope, GitHub authentication, exact repository identity and visibility. Covered steps do not require repeated approval; platform prompts and unavailable credentials or secrets remain mandatory when applicable.
 2. **Local Bootstrap (`bootstrap.ps1`):** Copies the blueprint into a new directory with renamed package identifiers, installs dev tools via `uv`, and runs `ruff`, `mypy`, `pytest`, and `run_mock_demo.py`.
