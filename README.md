@@ -4,6 +4,11 @@ Standardized, contract-first Python blueprint for AI/LLM applications with autom
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full directory layout, component responsibilities, and CI gate rationale.
 
+## Supported assistants
+
+The rules are in `AGENTS.md`. Codex reads it directly; `CLAUDE.md` imports it for Claude Code and
+`.gemini/settings.json` points Gemini CLI to it. With any other assistant, ask it to read `AGENTS.md` first.
+
 ## Install a delivered ZIP (AI-assisted)
 
 Place the ZIP in your local projects directory (for example `C:\projects\ai-in-practice\`). Ask an AI assistant with access to that filesystem and a terminal to install the ZIP according to the **Install a delivered project from a ZIP** section of `AGENTS.md`, which it must read directly from the archive before extraction. No separate installer is required. This installs the delivered project itself; use the Quickstart below only to generate a different project.

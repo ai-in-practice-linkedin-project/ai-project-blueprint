@@ -26,6 +26,12 @@ README_STUB = """# @SLUG@
 
 @DESC@
 
+## Supported assistants
+
+The rules are in `AGENTS.md`. Codex reads it directly; `CLAUDE.md` imports it for Claude Code and
+`.gemini/settings.json` points Gemini CLI to it. With any other assistant, ask it to read
+`AGENTS.md` first.
+
 ## Install a delivered ZIP
 
 Ask an AI assistant with local filesystem and terminal access to follow the ZIP installation
@@ -52,6 +58,7 @@ See `AGENTS.md` for the rules AI assistants follow in this repository.
 # Top-level entries of the template. A template without .git (an unpacked zip) copies only these,
 # so stray files in its folder (a log, Thumbs.db, notes) never reach a generated project.
 TEMPLATE_ENTRIES = {
+    ".gemini", "CLAUDE.md",
     ".env.example", ".gitignore", ".github", ".python-version", "ARCHITECTURE.md", "AGENTS.md",
     "LICENSE", "README.md", "bootstrap.ps1", "docs", "evals", "pyproject.toml", "scripts", "src",
     "tests", "uv.lock",
@@ -59,6 +66,7 @@ TEMPLATE_ENTRIES = {
 
 # Files a usable template must contain; a template missing one of them is refused up front.
 REQUIRED_TEMPLATE_FILES = (
+    "CLAUDE.md", ".gemini/settings.json",
     ".gitignore", ".python-version", "AGENTS.md", "pyproject.toml", "uv.lock",
     ".github/workflows/ci.yml", "tests/test_client.py",
 )  # fmt: skip
