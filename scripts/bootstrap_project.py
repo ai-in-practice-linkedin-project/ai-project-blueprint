@@ -38,7 +38,7 @@ Ask an AI assistant with local filesystem and terminal access to follow the ZIP 
 section of `AGENTS.md` directly from the archive, before extraction. The project is installed
 beside the ZIP; after successful verification the original ZIP is moved to the local `release/`
 directory. Each project has its own Git repository. The mandatory Environment and GitHub
-preflight in `AGENTS.md` covers missing tools, authentication and the mandatory
+preflight in `deliverables/git-github.md` covers missing tools, authentication and the mandatory
 Gitleaks CLI history scan before any push. The scanner requires no license key.
 
 ## Development
@@ -599,7 +599,8 @@ def init_git_and_push(
     if not push:
         print(
             "[OK] Local Git repository initialized. To publish it later, follow the "
-            "Environment and GitHub preflight in AGENTS.md (do not re-run the generator)."
+            "Environment and GitHub preflight in deliverables/git-github.md "
+            "(do not re-run the generator)."
         )
         return None
 
@@ -744,7 +745,10 @@ def main() -> int:
         if problem:
             return fail(problem)
         if shutil.which("uv") is None:
-            return fail("uv is missing; follow the Environment and GitHub preflight in AGENTS.md.")
+            return fail(
+                "uv is missing; follow the Environment and GitHub preflight in "
+                "deliverables/git-github.md."
+            )
         if args.push:
             if os.environ.get("GH_HOST", "github.com").lower() != "github.com":
                 return fail("GH_HOST must be github.com for initial publication.")
@@ -839,9 +843,9 @@ def main() -> int:
             else:
                 how = (
                     "Check whether the authorized remote was created and whether any refs exist. "
-                    "Follow the initial publication procedure in AGENTS.md, including the "
-                    "Gitleaks history scan, before attempting any push. Do not recreate or "
-                    "overwrite an existing remote."
+                    "Follow the initial publication procedure in deliverables/git-github.md, "
+                    "including the Gitleaks history scan, before attempting any push. Do not "
+                    "recreate or overwrite an existing remote."
                 )
             print(
                 f"[RECOVERY] The project in {target_dir} is intact and committed locally. "
