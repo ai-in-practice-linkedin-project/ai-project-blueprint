@@ -61,7 +61,7 @@ TEMPLATE_ENTRIES = {
     ".gemini", "CLAUDE.md",
     ".env.example", ".gitignore", ".github", ".python-version", "ARCHITECTURE.md", "AGENTS.md",
     "LICENSE", "README.md", "bootstrap.ps1", "docs", "evals", "pyproject.toml", "scripts", "src",
-    "tests", "uv.lock",
+    "tests", "uv.lock", "agents", "deliverables", "orchestrator.lock",
 }  # fmt: skip
 
 # Files a usable template must contain; a template missing one of them is refused up front.
@@ -69,6 +69,8 @@ REQUIRED_TEMPLATE_FILES = (
     "CLAUDE.md", ".gemini/settings.json",
     ".gitignore", ".python-version", "AGENTS.md", "pyproject.toml", "uv.lock",
     ".github/workflows/ci.yml", "tests/test_client.py",
+    "agents/github-agent.md", "deliverables/git-github.md", "orchestrator.lock",
+    "scripts/sync-orchestrator.ps1",
 )  # fmt: skip
 
 # Files that belong to the generator only and are not copied into generated projects.

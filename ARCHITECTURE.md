@@ -44,6 +44,9 @@ ai-project-blueprint/
 ├── ARCHITECTURE.md
 ├── bootstrap.ps1                                   # Windows PowerShell entrypoint for bootstrap_project.py
 ├── AGENTS.md                                       # Working rules for AI assistants
+├── agents/github-agent.md                          # Shared GitHub agent (from the orchestrator, pinned)
+├── deliverables/git-github.md                      # Shared Git and GitHub procedure (from the orchestrator, pinned)
+├── orchestrator.lock                               # Pinned orchestrator commit and SHA-256 of the shared files
 ├── CLAUDE.md                                       # Imports AGENTS.md for Claude Code
 ├── .gemini/settings.json                           # Points Gemini CLI to AGENTS.md
 ├── LICENSE
