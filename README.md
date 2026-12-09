@@ -30,7 +30,7 @@ If any step fails, the assistant stops and reports the actual state. The command
 
 ### 1. Environment and GitHub preflight
 
-The assistant performs the mandatory preflight in `AGENTS.md` before invoking the generator. It checks Python 3.11, Git and uv, installs missing tools under the single installation authorization, and verifies the results. For explicitly authorized remote publication it also checks GitHub CLI and Gitleaks CLI 8.30.1, authenticates if necessary and verifies access. The owner participates only for the initial scope authorization, missing permissions or information, interactive authentication, unavailable project-specific secrets or mandatory platform prompts; covered operations do not require repeated approval. No GitHub tools or credentials are required for local-only generation.
+The assistant performs the mandatory preflight in `deliverables/git-github.md` before invoking the generator. It checks Python 3.11, Git and uv, installs missing tools under the single installation authorization, and verifies the results. For explicitly authorized remote publication it also checks GitHub CLI and Gitleaks CLI 8.30.1, authenticates if necessary and verifies access. The owner participates only for the initial scope authorization, missing permissions or information, interactive authentication, unavailable project-specific secrets or mandatory platform prompts; covered operations do not require repeated approval. No GitHub tools or credentials are required for local-only generation.
 
 ### 2. Generate a New Project, Run Local CI Gates & Push to GitHub
 Creates a new repository on GitHub (private by default; add `-Public` if desired), runs local `ruff`, `mypy`, `pytest`, and offline demo checks, pushes to `main`, and watches the `ci.yml` push run for the exact initial commit in the new repository:
@@ -55,7 +55,7 @@ Both generator publication modes use the pinned open-source Gitleaks CLI (8.30.1
 
 Parameter names, PowerShell form / Python form: `-Target`/`--target`, `-Name`/`--name`, `-Description`/`--description`, `-Remote`/`--remote`, `-GhRepo`/`--gh-repo`, `-Public`/`--public`, `-Push`/`--push`, `-Watch`/`--watch`. Local checks are mandatory; the former skip flag is rejected. `-Watch`/`--watch` is optional because all pushes now watch CI.
 
-A project generated without `-Push` is only committed locally. To publish it later, follow Initial publication in `AGENTS.md` from its folder; do not run the generator again for the same folder. Run it without a pipe: a reader that closes early (`| head`, `| Select-Object -First 5`) hides the final `RESULT:` line.
+A project generated without `-Push` is only committed locally. To publish it later, follow Initial publication in `deliverables/git-github.md` from its folder; do not run the generator again for the same folder. Run it without a pipe: a reader that closes early (`| head`, `| Select-Object -First 5`) hides the final `RESULT:` line.
 
 If a step fails, the generator stops, says what failed and in what state the work was left, and
 never prints a success message. Every run except `--help` ends with a `RESULT: ...` line. Exit codes: `0` success,

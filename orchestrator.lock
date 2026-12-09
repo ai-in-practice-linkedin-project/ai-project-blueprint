@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/ai-in-practice-linkedin-project/ai-delivery-orchestrator-blueprint.git",
+  "branch": "main",
+  "commit": "97762368ba2c9070711afe4b650101576140089a",
+  "files": {
+    "agents/github-agent.md": "12fb895acbe532f972654e4abc9fe2155cbaadf2705888d4fbfe4e928a5a0bac",
+    "deliverables/git-github.md": "4ac5dc8e9752532f3b59817393840a59e4b69cad1c23ce9abec6f0c76455e51c"
+  }
+}
